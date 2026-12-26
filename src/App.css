@@ -146,3 +146,14 @@ body::after{width:380px;height:380px;background:rgba(167,139,250,.4);bottom:-160
 .stat-card.tilt-active::after,.panel.tilt-active::after,.vehicle-card.tilt-active::after,.table-card.tilt-active::after{opacity:1}
 .stat-icon{transition:transform .3s}
 .stat-card.tilt-active .stat-icon{transform:scale(1.12) rotate(-6deg)}
+
+/* Audit fixes (UI/UX Pro Max): contrast, focus, touch, reduced motion */
+.stat-text small{color:#64748b}
+.fleet-main small,.fleet-meta small{color:#52657d}
+.topbar-brand small,.dashboard-header p,.section-header p{color:#52657d}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #0d9488;outline-offset:2px}
+@media(max-width:820px){.menu-item{min-height:44px}.icon-btn{width:44px;height:44px}.fleet-row{min-height:52px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .pulse-dot,.car-marker.moving::after{animation:none}
+}

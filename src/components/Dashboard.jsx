@@ -14,10 +14,10 @@ function Dashboard({ selectedVehicle, setActivePage, onTrack }) {
     <div className="dashboard">
       <div className="dashboard-header">
         <div>
-          <h1>Good afternoon, Spandana</h1>
+          <h1>{new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening"}, Spandana</h1>
           <p>Here's what's happening across your Hyderabad fleet right now.</p>
         </div>
-        <span className="live-pill"><span className="pulse-dot" /> Live updates on</span>
+        <span className="live-pill"><span className="pulse-dot" /> Live · updated just now</span>
       </div>
 
       <div className="stats-grid">

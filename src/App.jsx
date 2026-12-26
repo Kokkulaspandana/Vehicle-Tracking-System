@@ -6,7 +6,7 @@ import Alerts from "./components/Alerts";
 import LiveTracking from "./components/LiveTracking";
 import { Vehicles, Drivers, Trips, Analytics, Settings } from "./components/Pages";
 import { Navigation, Search, Bell } from "lucide-react";
-import { alerts } from "./data";
+import { alerts, vehicles } from "./data";
 
 const titles = { dashboard:"Dashboard","live-tracking":"Live Tracking",vehicles:"Vehicles",drivers:"Drivers",trips:"Trips",alerts:"Alerts",analytics:"Analytics",settings:"Settings" };
 
@@ -14,7 +14,8 @@ function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   useEffect(() => {
-    const selector = ".stat-card, .panel, .vehicle-card, .table-card";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const selector = ".stat-card, .fleet-panel, .vehicle-card, .table-card";
     const onMove = (e) => {
       const card = e.target.closest(selector);
       document.querySelectorAll(".tilt-active").forEach(el => { if (el !== card) { el.style.transform = ""; el.classList.remove("tilt-active"); } });
@@ -43,7 +44,7 @@ function App() {
             <div><strong>TrackFlow</strong><small>Fleet Intelligence · Hyderabad</small></div>
           </div>
           <div className="topbar-right">
-            <label className="search-box"><Search size={16} /><input placeholder="Search vehicle, driver…" /></label>
+            <label className="search-box"><Search size={16} /><input placeholder="Search vehicle, driver…" aria-label="Search vehicle or driver" onKeyDown={(e) => { if (e.key !== "Enter") return; const q = e.target.value.trim().toLowerCase(); const v = vehicles.find(x => x.number.toLowerCase().includes(q) || x.driver.toLowerCase().includes(q)); if (v) trackVehicle(v); else alert("Vehicle not found"); }} /></label>
             <button className="icon-btn" onClick={() => setActivePage("alerts")} aria-label="Alerts">
               <Bell size={18} /><span className="badge">{alerts.length}</span>
             </button>
