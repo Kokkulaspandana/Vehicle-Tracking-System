@@ -1,4 +1,4 @@
-import { Car, Activity, Users, Bell, MapPin, Gauge, Fuel, ChevronRight, TriangleAlert, X, Phone, Star, Route } from "lucide-react";
+import { Car, Activity, Users, Bell, MapPin, Gauge, Fuel, ChevronRight, TriangleAlert, X, Star } from "lucide-react";
 import LiveMap from "./LiveMap";
 import { vehicles, drivers, alerts } from "../data";
 
@@ -6,10 +6,10 @@ function Dashboard({ selectedVehicle, setActivePage, onTrack }) {
   const selDriver = selectedVehicle ? drivers.find(d => d.vehicle === selectedVehicle.number) : null;
   const active = vehicles.filter(v => v.status === "Active").length;
   const stats = [
-    { title: "Total Vehicles", value: vehicles.length, sub: "4 registered in fleet", icon: <Car size={20} />, tone: "blue" },
+    { title: "Total Vehicles", value: vehicles.length, sub: `${vehicles.length} registered in fleet`, icon: <Car size={20} />, tone: "blue" },
     { title: "On the Road", value: active, sub: `${vehicles.length - active} parked / offline`, icon: <Activity size={20} />, tone: "green" },
-    { title: "Drivers", value: drivers.length, sub: "3 currently on trip", icon: <Users size={20} />, tone: "violet" },
-    { title: "Open Alerts", value: alerts.length, sub: "2 need attention", icon: <Bell size={20} />, tone: "amber" },
+    { title: "Drivers", value: drivers.length, sub: `${drivers.filter(d => d.status === "On Trip").length} currently on trip`, icon: <Users size={20} />, tone: "violet" },
+    { title: "Open Alerts", value: alerts.length, sub: `${alerts.filter(a => a.severity !== "low").length} need attention`, icon: <Bell size={20} />, tone: "amber" },
   ];
   return (
     <div className="dashboard">

@@ -169,3 +169,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #0d94
 .vehicle-detail-grid span{display:block;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .vehicle-detail-grid strong{font-size:13.5px;display:flex;align-items:center;gap:4px}
 .vehicle-detail-grid strong.low{color:#dc2626}
+
+.status.info{background:#dbeafe;color:#1d4ed8}
+.search-wrap{position:relative}
+.search-msg{position:absolute;top:calc(100% + 6px);right:0;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 8px 20px rgba(15,23,42,.12);z-index:40}
+.alert-list{display:flex;flex-direction:column;gap:14px}
+.alert-card{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.65);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-left:5px solid #94a3b8;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.07)}
+.alert-card.severity-high{border-left-color:#dc2626}.alert-card.severity-medium{border-left-color:#f59e0b}.alert-card.severity-low{border-left-color:#2563eb}
+.alert-icon{width:42px;height:42px;border-radius:11px;background:#f1f5f9;color:#0f766e;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.alert-body{flex:1}.alert-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.alert-body h2{font-size:15.5px}.alert-body p{color:#475569;font-size:13.5px;margin:4px 0}.alert-body small{color:#94a3b8;font-size:12px}
+.severity-pill-high{background:#fee2e2;color:#b91c1c;text-transform:capitalize}
+.severity-pill-medium{background:#fef3c7;color:#b45309;text-transform:capitalize}
+.severity-pill-low{background:#dbeafe;color:#1d4ed8;text-transform:capitalize}
+.live-map-panel{margin-bottom:16px;padding:14px}
+.saved-msg{color:#15803d;font-size:13px;font-weight:600}

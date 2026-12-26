@@ -8,11 +8,10 @@ import { Vehicles, Drivers, Trips, Analytics, Settings } from "./components/Page
 import { Navigation, Search, Bell } from "lucide-react";
 import { alerts, vehicles } from "./data";
 
-const titles = { dashboard:"Dashboard","live-tracking":"Live Tracking",vehicles:"Vehicles",drivers:"Drivers",trips:"Trips",alerts:"Alerts",analytics:"Analytics",settings:"Settings" };
-
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [selectedVehicle, setSelectedVehicle] = useState(null);
+  const [searchMsg, setSearchMsg] = useState("");
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const selector = ".stat-card, .fleet-panel, .vehicle-card, .table-card";
@@ -44,7 +43,7 @@ function App() {
             <div><strong>TrackFlow</strong><small>Fleet Intelligence · Hyderabad</small></div>
           </div>
           <div className="topbar-right">
-            <label className="search-box"><Search size={16} /><input placeholder="Search vehicle, driver…" aria-label="Search vehicle or driver" onKeyDown={(e) => { if (e.key !== "Enter") return; const q = e.target.value.trim().toLowerCase(); const v = vehicles.find(x => x.number.toLowerCase().includes(q) || x.driver.toLowerCase().includes(q)); if (v) trackVehicle(v); else alert("Vehicle not found"); }} /></label>
+            <div className="search-wrap"><label className="search-box"><Search size={16} /><input placeholder="Search vehicle, driver…" aria-label="Search vehicle or driver" onKeyDown={(e) => { if (e.key !== "Enter") return; const q = e.target.value.trim().toLowerCase(); if (!q) { setSearchMsg("Type a vehicle number or driver name"); return; } const v = vehicles.find(x => x.number.toLowerCase().includes(q) || x.driver.toLowerCase().includes(q)); if (v) { setSearchMsg(""); trackVehicle(v); } else setSearchMsg("No vehicle found for that search"); }} /></label>{searchMsg && <span className="search-msg" role="status">{searchMsg}</span>}</div>
             <button className="icon-btn" onClick={() => setActivePage("alerts")} aria-label="Alerts">
               <Bell size={18} /><span className="badge">{alerts.length}</span>
             </button>
@@ -53,7 +52,7 @@ function App() {
         </header>
         <main className="main-content">
           {activePage === "dashboard" && <Dashboard selectedVehicle={selectedVehicle} setActivePage={setActivePage} onTrack={trackVehicle} />}
-          {activePage === "live-tracking" && <LiveTracking onTrack={trackVehicle} />}
+          {activePage === "live-tracking" && <LiveTracking onTrack={trackVehicle} selectedVehicle={selectedVehicle} />}
           {activePage === "vehicles" && <Vehicles />}
           {activePage === "drivers" && <Drivers />}
           {activePage === "trips" && <Trips />}

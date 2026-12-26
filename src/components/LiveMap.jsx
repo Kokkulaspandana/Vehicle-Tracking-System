@@ -22,7 +22,7 @@ function carIcon(color, active) {
 
 function MapFocus({ vehicle }) {
   const map = useMap();
-  useEffect(() => { if (vehicle) map.flyTo(vehicle.position, 15, { duration: 1.5 }); }, [vehicle, map]);
+  useEffect(() => { if (vehicle) map.flyTo(vehicle.position, 14, { duration: 1.5 }); }, [vehicle, map]);
   return null;
 }
 function interpolate(route, t) {
@@ -39,8 +39,7 @@ function LiveMap({ selectedVehicle }) {
       setVehicles((prev) => prev.map((vehicle, i) => {
         if (vehicle.status !== "Active") return vehicle;
         progress.current[i] = (progress.current[i] + 0.08) % (vehicle.route.length - 1);
-        return { ...vehicle, position: interpolate(vehicle.route, progress.current[i]),
-                 speed: 35 + Math.round(Math.sin(progress.current[i] * 2) * 15) };
+        return { ...vehicle, position: interpolate(vehicle.route, progress.current[i]) };
       }));
     }, 1000);
     return () => clearInterval(interval);
@@ -54,7 +53,7 @@ function LiveMap({ selectedVehicle }) {
           <Polyline positions={vehicle.route} pathOptions={{ color: COLORS[(vehicle.id - 1) % COLORS.length], weight: 4, opacity: 0.55, dashArray: "1 7", lineCap: "round" }} />
           <Marker position={vehicle.position} icon={carIcon(COLORS[(vehicle.id - 1) % COLORS.length], vehicle.status === "Active")}>
             <Popup><strong>{vehicle.number}</strong><br />Driver: {vehicle.driver}<br />
-              Speed: {vehicle.speed} km/h<br />Location: {vehicle.location}<br />Fuel: {vehicle.fuel}%</Popup>
+              Speed: {vehicle.speed} km/h<br />Route: {vehicle.routeLabel}<br />Fuel: {vehicle.fuel}%</Popup>
           </Marker>
         </span>))}
     </MapContainer>

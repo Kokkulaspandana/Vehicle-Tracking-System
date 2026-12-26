@@ -1,11 +1,13 @@
 import { vehicles } from "../data";
-function LiveTracking({ onTrack }) {
+import LiveMap from "./LiveMap";
+function LiveTracking({ onTrack, selectedVehicle }) {
   return (
     <div className="page-container">
       <div className="page-header">
         <div><h1>Live Tracking</h1><p>Monitor your vehicles in real time</p></div>
         <div className="live-status"><span></span>Live</div>
       </div>
+      <section className="panel map-panel live-map-panel"><LiveMap selectedVehicle={selectedVehicle} /></section>
       <div className="vehicle-grid">
         {vehicles.map((vehicle) => (
           <div className="vehicle-card" key={vehicle.number}>

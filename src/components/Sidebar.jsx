@@ -36,7 +36,7 @@ function Sidebar({ activePage, setActivePage }) {
       </div>
 
       <nav className="sidebar-menu">
-        {menuItems.map((item, index) => {
+        {menuItems.map((item) => {
           const Icon = item.icon;
 
           return (
