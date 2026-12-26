@@ -48,7 +48,7 @@ function App() {
             <button className="icon-btn" onClick={() => setActivePage("alerts")} aria-label="Alerts">
               <Bell size={18} /><span className="badge">{alerts.length}</span>
             </button>
-            <div className="avatar">SK</div>
+            <div className="avatar" title="Fleet Manager">FM</div>
           </div>
         </header>
         <main className="main-content">

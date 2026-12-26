@@ -15,8 +15,8 @@ function Dashboard({ selectedVehicle, setActivePage, onTrack }) {
     <div className="dashboard">
       <div className="dashboard-header">
         <div>
-          <h1>{new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening"}, Spandana</h1>
-          <p>Here's what's happening across your Hyderabad fleet right now.</p>
+          <h1>Fleet Operations Overview</h1>
+          <p>Live status of vehicles moving across Hyderabad right now.</p>
         </div>
         <span className="live-pill"><span className="pulse-dot" /> Live · updated just now</span>
       </div>
