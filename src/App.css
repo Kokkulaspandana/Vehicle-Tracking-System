@@ -138,3 +138,11 @@ body::after{width:380px;height:380px;background:rgba(167,139,250,.4);bottom:-160
 .car-marker.parked{filter:grayscale(.7);opacity:.75}
 @keyframes carping{0%{transform:scale(.75);opacity:.55}100%{transform:scale(1.25);opacity:0}}
 .leaflet-popup-content-wrapper{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-radius:12px}
+
+/* Cursor tilt + shine on boxes */
+.stat-card,.panel,.vehicle-card,.table-card{position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;will-change:transform;overflow:hidden}
+.stat-card::after,.panel::after,.vehicle-card::after,.table-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 45%)}
+.stat-card.tilt-active,.panel.tilt-active,.vehicle-card.tilt-active,.table-card.tilt-active{transition:transform .08s linear,box-shadow .3s;box-shadow:0 22px 48px rgba(31,38,135,.22);z-index:2}
+.stat-card.tilt-active::after,.panel.tilt-active::after,.vehicle-card.tilt-active::after,.table-card.tilt-active::after{opacity:1}
+.stat-icon{transition:transform .3s}
+.stat-card.tilt-active .stat-icon{transform:scale(1.12) rotate(-6deg)}

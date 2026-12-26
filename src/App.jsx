@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
@@ -13,6 +13,25 @@ const titles = { dashboard:"Dashboard","live-tracking":"Live Tracking",vehicles:
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
   const [selectedVehicle, setSelectedVehicle] = useState(null);
+  useEffect(() => {
+    const selector = ".stat-card, .panel, .vehicle-card, .table-card";
+    const onMove = (e) => {
+      const card = e.target.closest(selector);
+      document.querySelectorAll(".tilt-active").forEach(el => { if (el !== card) { el.style.transform = ""; el.classList.remove("tilt-active"); } });
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add("tilt-active");
+      card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px) scale(1.015)`;
+      card.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
+      card.style.setProperty("--my", `${(y + 0.5) * 100}%`);
+    };
+    const onLeave = () => document.querySelectorAll(".tilt-active").forEach(el => { el.style.transform = ""; el.classList.remove("tilt-active"); });
+    window.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseleave", onLeave);
+    return () => { window.removeEventListener("mousemove", onMove); document.removeEventListener("mouseleave", onLeave); };
+  }, []);
   const trackVehicle = (vehicle) => { setSelectedVehicle(vehicle); setActivePage("dashboard"); };
   return (
     <div className="app-layout">
