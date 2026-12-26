@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 html,body,#root{height:100%}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef1f6;color:#0f172a;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(135deg,#dbeafe 0%,#e0e7ff 35%,#ccfbf1 70%,#fce7f3 100%);background-attachment:fixed;color:#0f172a;-webkit-font-smoothing:antialiased}
 button{font-family:inherit}

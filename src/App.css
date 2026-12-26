@@ -110,3 +110,31 @@
   .map-panel .leaflet-container{height:340px}
 }
 @media(max-width:560px){.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.vehicle-grid{grid-template-columns:1fr}.dashboard-header{flex-direction:column}.topbar-brand small{display:none}}
+
+/* Glassmorphism layer */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+body::before{width:420px;height:420px;background:rgba(45,212,191,.45);top:-140px;right:6%}
+body::after{width:380px;height:380px;background:rgba(167,139,250,.4);bottom:-160px;left:22%}
+.app-layout{position:relative;z-index:1}
+.sidebar{background:rgba(11,18,32,.82);backdrop-filter:blur(18px) saturate(150%);border-right:1px solid rgba(255,255,255,.12)}
+.topbar{background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.65)}
+.stat-card,.panel,.vehicle-card,.table-card,.tracking-section{background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(31,38,135,.12)}
+.stat-card{transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(31,38,135,.18)}
+.search-box{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8)}
+.icon-btn{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8)}
+.view-map-btn{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8)}
+.live-pill{background:rgba(236,253,245,.65);backdrop-filter:blur(8px)}
+.fleet-row:hover{background:rgba(255,255,255,.55)}
+.fleet-row.selected{background:rgba(240,253,250,.75)}
+.alert-strip{background:rgba(255,251,235,.7);backdrop-filter:blur(8px)}
+.menu-item.active{background:linear-gradient(120deg,#0d9488,#0891b2);box-shadow:0 6px 18px rgba(13,148,136,.4)}
+.logo-icon{background:linear-gradient(135deg,#14b8a6,#06b6d4);box-shadow:0 6px 16px rgba(20,184,166,.45)}
+.avatar{background:linear-gradient(135deg,#0d9488,#7c3aed)}
+/* Car markers */
+.car-marker-wrap{background:transparent;border:0}
+.car-marker{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border:2px solid var(--car);box-shadow:0 6px 16px rgba(15,23,42,.3);position:relative}
+.car-marker.moving::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--car);opacity:.5;animation:carping 1.8s ease-out infinite}
+.car-marker.parked{filter:grayscale(.7);opacity:.75}
+@keyframes carping{0%{transform:scale(.75);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+.leaflet-popup-content-wrapper{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-radius:12px}
