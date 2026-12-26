@@ -1,8 +1,9 @@
-import { Car, Activity, Users, Bell, MapPin, Gauge, Fuel, ChevronRight, TriangleAlert } from "lucide-react";
+import { Car, Activity, Users, Bell, MapPin, Gauge, Fuel, ChevronRight, TriangleAlert, X, Phone, Star, Route } from "lucide-react";
 import LiveMap from "./LiveMap";
 import { vehicles, drivers, alerts } from "../data";
 
 function Dashboard({ selectedVehicle, setActivePage, onTrack }) {
+  const selDriver = selectedVehicle ? drivers.find(d => d.vehicle === selectedVehicle.number) : null;
   const active = vehicles.filter(v => v.status === "Active").length;
   const stats = [
     { title: "Total Vehicles", value: vehicles.length, sub: "4 registered in fleet", icon: <Car size={20} />, tone: "blue" },
@@ -55,6 +56,25 @@ function Dashboard({ selectedVehicle, setActivePage, onTrack }) {
               </button>
             ))}
           </div>
+          {selectedVehicle && (
+            <div className="vehicle-detail">
+              <div className="vehicle-detail-head">
+                <div><strong>{selectedVehicle.number}</strong><small>{selectedVehicle.type} · {selectedVehicle.status}</small></div>
+                <button aria-label="Close details" onClick={() => onTrack(null)}><X size={16} /></button>
+              </div>
+              <div className="vehicle-detail-grid">
+                <div><span>Driver</span><strong>{selectedVehicle.driver}</strong></div>
+                <div><span>Location</span><strong>{selectedVehicle.location}</strong></div>
+                <div><span>Speed</span><strong>{selectedVehicle.speed} km/h</strong></div>
+                <div><span>Fuel</span><strong className={selectedVehicle.fuel < 20 ? "low" : ""}>{selectedVehicle.fuel}%</strong></div>
+                {selDriver && <div><span>Rating</span><strong><Star size={12} /> {selDriver.rating}</strong></div>}
+                {selDriver && <div><span>Total Trips</span><strong>{selDriver.trips}</strong></div>}
+                {selDriver && <div><span>Phone</span><strong>{selDriver.phone}</strong></div>}
+                {selDriver && <div><span>Driver Status</span><strong>{selDriver.status}</strong></div>}
+              </div>
+              <div className="fuel-bar"><div style={{ width: `${selectedVehicle.fuel}%`, background: selectedVehicle.fuel < 20 ? "#ef4444" : "#0d9488" }} /></div>
+            </div>
+          )}
           <div className="alert-strip">
             <TriangleAlert size={16} />
             <p><strong>{alerts[0].type}</strong> — {alerts[0].vehicle}, {alerts[0].message.toLowerCase()}.</p>

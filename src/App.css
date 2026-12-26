@@ -157,3 +157,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #0d94
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .pulse-dot,.car-marker.moving::after{animation:none}
 }
+
+/* Selected vehicle details */
+.vehicle-detail{margin-top:16px;background:rgba(240,253,250,.8);border:1px solid #99f6e4;border-radius:12px;padding:14px;animation:detailIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes detailIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vehicle-detail-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.vehicle-detail-head strong{display:block;font-size:15px}
+.vehicle-detail-head small{color:#52657d;font-size:11.5px}
+.vehicle-detail-head button{border:0;background:rgba(255,255,255,.7);width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#475569}
+.vehicle-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.vehicle-detail-grid span{display:block;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.vehicle-detail-grid strong{font-size:13.5px;display:flex;align-items:center;gap:4px}
+.vehicle-detail-grid strong.low{color:#dc2626}

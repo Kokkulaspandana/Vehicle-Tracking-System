@@ -33,7 +33,7 @@ function App() {
     document.addEventListener("mouseleave", onLeave);
     return () => { window.removeEventListener("mousemove", onMove); document.removeEventListener("mouseleave", onLeave); };
   }, []);
-  const trackVehicle = (vehicle) => { setSelectedVehicle(vehicle); setActivePage("dashboard"); };
+  const trackVehicle = (vehicle) => { setSelectedVehicle(vehicle); if (vehicle) setActivePage("dashboard"); };
   return (
     <div className="app-layout">
       <Sidebar activePage={activePage} setActivePage={setActivePage} />
