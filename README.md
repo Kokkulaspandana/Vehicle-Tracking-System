@@ -2,6 +2,8 @@
 
 A fleet management dashboard built with **React, Vite and Leaflet** that simulates live vehicle tracking on a Hyderabad map.
 
+**Live demo:** https://kokkulaspandana.github.io/Vehicle-Tracking-System/
+
 ## Features
 - **Dashboard** — fleet stats (total/active vehicles, drivers, alerts) and a live map
 - **Live Tracking** — vehicle cards with driver, speed, location and fuel; "Track Vehicle" focuses the map on that vehicle
